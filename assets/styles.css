@@ -1,0 +1,299 @@
+/* =========================================================================
+   STRUCTURA BTP — v3 "Le Dossier de Chantier"
+   Système : graphite + béton, accent laiton (rappel des outils de précision),
+   rythme de bandes claires/sombres, "joints de contrôle" en filet laiton
+   (référence aux joints de dilatation coupés dans une dalle béton),
+   sceau de certification comme motif signature.
+   ========================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+:root{
+  --ink-950:#15191D;
+  --steel-800:#232A31;
+  --steel-700:#323B43;
+  --steel-600:#5C666E;
+  --steel-400:#8B939A;
+
+  --concrete-50:#F1EFEA;
+  --concrete-100:#E7E3DB;
+  --concrete-200:#D8D2C5;
+
+  --brass-600:#A6721E;
+  --brass-700:#8A5D18;
+  --brass-800:#6F4B13;
+  --brass-300:#D9AD6B;
+  --brass-100:#F1E3C8;
+
+  --white:#FFFFFF;
+
+  --font-display:'Roboto Slab', serif;
+  --font-body:'Public Sans', sans-serif;
+
+  --wrap:1280px;
+  --gutter: clamp(20px, 5vw, 72px);
+
+  --joint: 2px solid var(--brass-600);
+}
+
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink-950);
+  background:var(--concrete-50);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-0.01em;
+  margin:0 0 0.5em;
+  color:var(--ink-950);
+}
+h1{ font-size:clamp(2.4rem, 4.6vw, 4.2rem); }
+h2{ font-size:clamp(1.7rem, 2.8vw, 2.5rem); }
+h3{ font-size:clamp(1.15rem, 1.6vw, 1.4rem); }
+
+p{ margin:0 0 1em; color:var(--steel-700); }
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
+
+.wrap{ max-width:var(--wrap); margin:0 auto; padding:0 var(--gutter); }
+
+/* ---------- Bandes de section ---------- */
+.band{ padding: clamp(56px, 8vw, 108px) 0; }
+.band-tight{ padding: clamp(32px, 5vw, 56px) 0; }
+.band-dark{ background:var(--ink-950); color:var(--concrete-50); }
+.band-dark p{ color:var(--steel-400); }
+.band-dark h1, .band-dark h2, .band-dark h3{ color:var(--white); }
+.band-steel{ background:var(--steel-800); color:var(--concrete-50); }
+.band-steel p{ color:var(--steel-400); }
+.band-steel h2, .band-steel h3{ color:var(--white); }
+.band-light{ background:var(--concrete-50); }
+.band-panel{ background:var(--concrete-100); }
+
+/* joint de contrôle : filet laiton fin entre les bandes, comme un joint
+   de dilatation coupé dans une dalle */
+.joint{ border:0; height:2px; margin:0; background:var(--brass-600); }
+.joint-soft{ border:0; height:1px; margin:0; background:var(--concrete-200); }
+.band-dark + .joint, .band-steel + .joint{ opacity:0.55; }
+
+/* ---------- Eyebrow / labels ---------- */
+.eyebrow{
+  display:flex; align-items:center; gap:0.6rem;
+  font-family:var(--font-body); font-weight:600; font-size:0.78rem;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--brass-600);
+  margin-bottom:0.9rem;
+}
+.band-dark .eyebrow, .band-steel .eyebrow{ color:var(--brass-300); }
+.eyebrow::before{ content:""; width:20px; height:2px; background:currentColor; display:inline-block; }
+
+/* ---------- Boutons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:0.55rem; cursor:pointer;
+  font-family:var(--font-body); font-weight:600; font-size:0.93rem;
+  padding:0.9rem 1.6rem; border-radius:2px; border:1px solid transparent;
+  transition:transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-primary{ background:var(--brass-700); color:var(--white); }
+.btn-primary:hover{ background:var(--brass-800); }
+.btn-outline{ border-color:var(--concrete-200); color:var(--ink-950); }
+.btn-outline:hover{ border-color:var(--ink-950); }
+.btn-outline-dark{ border-color:rgba(241,239,234,0.35); color:var(--concrete-50); }
+.btn-outline-dark:hover{ border-color:var(--concrete-50); }
+.btn:focus-visible{ outline:2px solid var(--brass-600); outline-offset:2px; }
+
+/* ---------- Header ---------- */
+header{
+  position:sticky; top:0; z-index:40;
+  background:var(--ink-950);
+  border-bottom:1px solid rgba(241,239,234,0.1);
+}
+.nav-row{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:0.9rem var(--gutter); }
+.brand{ display:flex; align-items:center; gap:0.7rem; }
+.brand-word{ font-family:var(--font-display); font-weight:700; font-size:1.05rem; color:var(--white); letter-spacing:-0.01em; }
+.brand-word small{ display:block; font-family:var(--font-body); font-weight:500; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass-300); margin-top:2px; }
+
+.nav-links{ display:flex; align-items:center; gap:2rem; }
+.nav-links a{ font-size:0.92rem; color:var(--steel-400); padding-bottom:3px; border-bottom:2px solid transparent; }
+.nav-links a:hover, .nav-links a[aria-current="page"]{ color:var(--white); border-color:var(--brass-600); }
+.nav-ctas{ display:flex; align-items:center; gap:1.2rem; }
+.nav-ctas .nav-phone{ font-size:0.88rem; color:var(--steel-400); }
+
+.burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:0.4rem; }
+.burger span{ width:22px; height:2px; background:var(--white); display:block; }
+.mobile-menu{ display:none; flex-direction:column; padding:0 var(--gutter) 1.1rem; }
+.mobile-menu a{ color:var(--steel-400); padding:0.8rem 0; border-bottom:1px solid rgba(241,239,234,0.08); font-size:0.95rem; }
+.mobile-menu.open{ display:flex; }
+@media (max-width:900px){ .nav-links, .nav-ctas{ display:none; } .burger{ display:flex; } }
+
+/* ---------- Sceau de certification (motif signature) ---------- */
+.seal{ display:block; flex:none; }
+.seal-mark{ width:38px; height:38px; }
+.seal-mark .ring{ fill:none; stroke:var(--brass-600); stroke-width:2; }
+.seal-mark .ticks{ stroke:var(--brass-600); stroke-width:1.4; }
+.seal-mark text{ font-family:var(--font-display); font-weight:700; fill:var(--white); }
+
+.seal-lg{ width:min(220px, 40vw); height:min(220px, 40vw); opacity:0.9; }
+.seal-lg .ring{ fill:none; stroke:var(--brass-600); stroke-width:1.5; }
+.seal-lg .ticks{ stroke:var(--brass-600); stroke-width:1; }
+.seal-lg text{ font-family:var(--font-body); font-weight:600; fill:var(--brass-300); letter-spacing:0.14em; }
+
+/* ---------- Hero ---------- */
+.hero{ position:relative; color:var(--white); min-height:min(88vh, 780px); display:flex; align-items:flex-end; overflow:hidden; }
+.hero-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero-scrim{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(0deg, rgba(21,25,29,0.94) 0%, rgba(21,25,29,0.72) 38%, rgba(21,25,29,0.32) 68%, rgba(21,25,29,0.12) 100%),
+    linear-gradient(90deg, rgba(21,25,29,0.55) 0%, rgba(21,25,29,0.05) 55%);
+}
+.hero-inner{ position:relative; padding: clamp(120px,20vw,220px) 0 clamp(40px,6vw,64px); max-width:760px; }
+.hero .lead{ font-size:1.1rem; color:var(--concrete-100); max-width:54ch; }
+.hero-ctas{ display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+.hero .eyebrow{ color:var(--brass-300); }
+
+/* ---------- Bandeau de confiance (letterhead) ---------- */
+.trust-strip{ display:grid; grid-template-columns:repeat(4,1fr); }
+.trust-item{
+  padding: clamp(24px,3vw,36px) clamp(16px,2.4vw,32px);
+  border-left:1px solid rgba(241,239,234,0.12);
+}
+.trust-item:first-child{ border-left:0; padding-left:0; }
+.trust-item .n{ font-family:var(--font-display); font-weight:700; font-size:clamp(1.7rem,2.6vw,2.4rem); color:var(--white); display:block; }
+.trust-item .l{ font-size:0.82rem; color:var(--steel-400); margin-top:0.35rem; }
+@media (max-width:800px){
+  .trust-strip{ grid-template-columns:repeat(2,1fr); row-gap: clamp(20px,4vw,32px); }
+  .trust-item:nth-child(3){ border-left:0; padding-left:0; }
+}
+
+/* ---------- Ledger (liste de compétences façon cahier des charges) ---------- */
+.ledger{ display:flex; flex-direction:column; }
+.ledger-row{
+  display:grid; grid-template-columns: 64px minmax(0,1fr);
+  gap: clamp(16px,3vw,40px);
+  padding: clamp(24px,3.4vw,36px) 0;
+  border-top:1px solid var(--concrete-200);
+  align-items:start;
+}
+.ledger-row:last-child{ border-bottom:1px solid var(--concrete-200); }
+.ledger-idx{ font-family:var(--font-display); font-weight:700; font-size:1.1rem; color:var(--brass-600); }
+.ledger-row h3{ margin-bottom:0.4rem; }
+.ledger-row p{ max-width:64ch; margin:0; }
+
+/* ---------- Services (rows numérotées) ---------- */
+.svc-row{
+  display:grid; grid-template-columns: minmax(90px,160px) minmax(0,1fr);
+  gap: clamp(20px,4vw,56px);
+  padding: clamp(32px,5vw,52px) 0;
+  align-items:start;
+}
+.svc-row + .svc-row{ border-top:1px solid rgba(241,239,234,0.14); }
+.svc-idx{ font-family:var(--font-display); font-weight:700; font-size:1.4rem; color:var(--brass-300); }
+.svc-tags{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem; }
+.svc-tag{
+  font-size:0.78rem; padding:0.32rem 0.7rem; border:1px solid rgba(241,239,234,0.22);
+  color:var(--steel-400); border-radius:2px;
+}
+.svc-tag-light{ border-color:var(--concrete-200); color:var(--steel-700); }
+.svc-row-light h3{ color:var(--ink-950); }
+.svc-row-light + .svc-row-light{ border-top-color:var(--concrete-200); }
+.page-hero{ padding: clamp(56px,8vw,88px) 0 clamp(32px,5vw,48px); }
+.page-hero .lead{ max-width:60ch; color:var(--steel-400); }
+
+/* ---------- Portfolio ---------- */
+.proj-card{ display:flex; flex-direction:column; }
+.proj-photo{ position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--concrete-200); }
+.proj-photo img{ width:100%; height:100%; object-fit:cover; filter:grayscale(0.15) contrast(1.05) saturate(0.92); transition:transform 0.4s ease; }
+.proj-card:hover .proj-photo img{ transform:scale(1.035); }
+.proj-tag{
+  position:absolute; top:0.9rem; left:0.9rem;
+  font-size:0.72rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+  background:var(--ink-950); color:var(--concrete-50); padding:0.35rem 0.65rem;
+}
+.proj-meta{ padding-top:1rem; display:flex; align-items:baseline; justify-content:space-between; gap:0.8rem; }
+.proj-meta h3{ margin:0; font-size:1.08rem; }
+.proj-stamp{ display:flex; align-items:center; gap:0.35rem; font-size:0.76rem; color:var(--steel-600); white-space:nowrap; }
+.proj-stamp svg{ width:14px; height:14px; flex:none; stroke:var(--brass-600); }
+.proj-loc{ font-size:0.86rem; color:var(--steel-600); margin:0.15rem 0 0; }
+
+/* ---------- Certifications ---------- */
+.cert-list{ display:grid; gap:1.1rem; }
+.cert-item{ display:flex; align-items:flex-start; gap:0.9rem; }
+.cert-item svg{ width:22px; height:22px; flex:none; margin-top:0.15rem; stroke:var(--brass-600); }
+.cert-item h4{ font-family:var(--font-body); font-weight:700; font-size:0.98rem; margin:0 0 0.15rem; color:var(--ink-950); }
+.cert-item p{ margin:0; font-size:0.87rem; }
+
+/* ---------- Témoignages (logbook) ---------- */
+.quote-row{ display:grid; grid-template-columns: 1fr; gap:1.6rem; }
+.quote{ display:flex; gap:1.1rem; padding: clamp(20px,3vw,28px) 0; border-top:1px solid var(--concrete-200); }
+.quote:last-child{ border-bottom:1px solid var(--concrete-200); }
+.quote img{ width:52px; height:52px; border-radius:50%; object-fit:cover; flex:none; filter:grayscale(0.4); }
+.avatar-generic{
+  width:52px; height:52px; border-radius:50%; flex:none;
+  background:var(--steel-700); color:var(--brass-300);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:0.9rem;
+}
+.quote-text{ font-size:1.02rem; color:var(--ink-950); margin:0 0 0.5rem; font-family:var(--font-display); font-weight:400; line-height:1.4; }
+.quote-meta{ font-size:0.84rem; color:var(--steel-600); }
+
+/* ---------- FAQ ---------- */
+.faq-item{ border-top:1px solid var(--concrete-200); padding: clamp(18px,2.6vw,24px) 0; }
+.faq-item:last-child{ border-bottom:1px solid var(--concrete-200); }
+.faq-item summary{ cursor:pointer; font-family:var(--font-display); font-weight:700; font-size:1.02rem; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.faq-item summary::-webkit-details-marker{ display:none; }
+.faq-item summary::after{ content:"+"; font-family:var(--font-body); font-weight:400; font-size:1.4rem; color:var(--brass-600); flex:none; }
+.faq-item[open] summary::after{ content:"–"; }
+.faq-item p{ margin:0.8rem 0 0; max-width:66ch; }
+
+/* ---------- Grids ---------- */
+.grid{ display:grid; gap: clamp(20px,2.6vw,28px); }
+.grid-3{ grid-template-columns:repeat(3,1fr); }
+.grid-2{ grid-template-columns:repeat(2,1fr); }
+@media (max-width:900px){ .grid-3{ grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ .grid-3, .grid-2{ grid-template-columns:1fr; } .svc-row, .ledger-row{ grid-template-columns:1fr; } }
+
+/* ---------- Footer ---------- */
+footer{ background:var(--ink-950); color:var(--steel-400); }
+.footer-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap: clamp(28px,4vw,48px); padding: clamp(44px,6vw,64px) 0 clamp(28px,4vw,40px); }
+.footer-grid h4{ font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel-400); margin:0 0 1rem; font-weight:600; }
+.footer-links{ display:grid; gap:0.6rem; font-size:0.9rem; }
+.footer-links a:hover{ color:var(--white); }
+.footer-about p{ max-width:30ch; font-size:0.88rem; }
+.footer-bottom{
+  display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  padding: 1.1rem 0; font-size:0.76rem; color:var(--steel-600);
+  border-top:1px solid rgba(241,239,234,0.1);
+}
+@media (max-width:800px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:500px){ .footer-grid{ grid-template-columns:1fr; } }
+
+/* ---------- Formulaire (contact) ---------- */
+.field{ display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1.2rem; }
+.field label{ font-size:0.78rem; font-weight:600; letter-spacing:0.03em; color:var(--steel-600); }
+.field input, .field select, .field textarea{
+  font-family:var(--font-body); font-size:0.95rem; padding:0.8rem 0.95rem;
+  border:1px solid var(--concrete-200); background:var(--white); color:var(--ink-950); border-radius:2px;
+}
+.field input:focus, .field select:focus, .field textarea:focus{ outline:2px solid var(--brass-600); outline-offset:1px; border-color:var(--brass-600); }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+@media (max-width:640px){ .form-row{ grid-template-columns:1fr; } }
+#formStatus{ display:none; font-size:0.88rem; margin-top:1rem; padding:0.9rem 1.1rem; background:var(--brass-100); border-left:3px solid var(--brass-600); }
+#formStatus.show{ display:block; }
+
+.contact-card{ border:1px solid var(--concrete-200); background:var(--white); padding: clamp(20px,2.6vw,26px); margin-bottom:1.1rem; }
+.contact-card p{ margin:0; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline:2px solid var(--brass-600); outline-offset:2px;
+}
